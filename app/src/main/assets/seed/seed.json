@@ -1,0 +1,408 @@
+{
+  "seedVersion": 1,
+  "questions": [
+    {
+      "seedId": "q.self.001",
+      "type": "SELF_INTRO",
+      "topic": "자기소개",
+      "text": "Let's start the interview. Tell me a little about yourself.",
+      "textKo": "인터뷰를 시작하죠. 당신에 대해 조금 이야기해 주세요.",
+      "difficulty": 2,
+      "comboGroup": null
+    },
+    {
+      "seedId": "q.desc.home.001",
+      "type": "DESCRIPTION",
+      "topic": "집",
+      "text": "I'd like to know where you live. Describe your home to me in as much detail as possible.",
+      "textKo": "당신이 사는 곳을 알고 싶어요. 집을 최대한 자세히 묘사해 주세요.",
+      "difficulty": 3,
+      "comboGroup": "home"
+    },
+    {
+      "seedId": "q.hab.home.001",
+      "type": "HABIT",
+      "topic": "집",
+      "text": "What do you usually do at home during the week? Walk me through a typical day.",
+      "textKo": "평일에 집에서 보통 뭘 하나요? 평범한 하루를 이야기해 주세요.",
+      "difficulty": 3,
+      "comboGroup": "home"
+    },
+    {
+      "seedId": "q.exp.home.001",
+      "type": "EXPERIENCE",
+      "topic": "집",
+      "text": "Tell me about a memorable experience you had at home. What happened?",
+      "textKo": "집에서 겪은 기억에 남는 경험을 이야기해 주세요. 무슨 일이 있었나요?",
+      "difficulty": 4,
+      "comboGroup": "home"
+    },
+    {
+      "seedId": "q.desc.cafe.001",
+      "type": "DESCRIPTION",
+      "topic": "카페 가기",
+      "text": "You indicated that you like going to cafés. Describe your favorite café.",
+      "textKo": "카페 가는 걸 좋아한다고 하셨죠. 가장 좋아하는 카페를 묘사해 주세요.",
+      "difficulty": 3,
+      "comboGroup": "cafe"
+    },
+    {
+      "seedId": "q.hab.cafe.001",
+      "type": "HABIT",
+      "topic": "카페 가기",
+      "text": "How often do you go to cafés, and what do you usually do there?",
+      "textKo": "카페에 얼마나 자주 가고, 거기서 보통 뭘 하나요?",
+      "difficulty": 3,
+      "comboGroup": "cafe"
+    },
+    {
+      "seedId": "q.exp.cafe.001",
+      "type": "EXPERIENCE",
+      "topic": "카페 가기",
+      "text": "Tell me about a memorable incident that happened at a café you often visit.",
+      "textKo": "자주 가는 카페에서 있었던 기억에 남는 일을 이야기해 주세요.",
+      "difficulty": 4,
+      "comboGroup": "cafe"
+    },
+    {
+      "seedId": "q.cmp.cafe.001",
+      "type": "COMPARISON",
+      "topic": "카페 가기",
+      "text": "Compare two cafés you like. How are they different?",
+      "textKo": "좋아하는 카페 두 곳을 비교해 주세요. 어떻게 다른가요?",
+      "difficulty": 4,
+      "comboGroup": "cafe"
+    },
+    {
+      "seedId": "q.desc.movie.001",
+      "type": "DESCRIPTION",
+      "topic": "영화 보기",
+      "text": "You said you enjoy watching movies. What kind of movies do you like and why?",
+      "textKo": "영화 보는 걸 즐긴다고 하셨죠. 어떤 영화를 좋아하고 왜 그런가요?",
+      "difficulty": 3,
+      "comboGroup": "movie"
+    },
+    {
+      "seedId": "q.hab.movie.001",
+      "type": "HABIT",
+      "topic": "영화 보기",
+      "text": "When and where do you usually watch movies? Tell me about your routine.",
+      "textKo": "보통 언제 어디서 영화를 보나요? 당신의 루틴을 이야기해 주세요.",
+      "difficulty": 3,
+      "comboGroup": "movie"
+    },
+    {
+      "seedId": "q.exp.movie.001",
+      "type": "EXPERIENCE",
+      "topic": "영화 보기",
+      "text": "Tell me about the most memorable movie you've ever watched. What made it special?",
+      "textKo": "지금까지 본 가장 기억에 남는 영화를 이야기해 주세요. 무엇이 특별했나요?",
+      "difficulty": 4,
+      "comboGroup": "movie"
+    },
+    {
+      "seedId": "q.cmp.movie.001",
+      "type": "COMPARISON",
+      "topic": "영화 보기",
+      "text": "Compare watching movies at home versus at the theater.",
+      "textKo": "집에서 영화 보는 것과 영화관에서 보는 것을 비교해 주세요.",
+      "difficulty": 4,
+      "comboGroup": "movie"
+    },
+    {
+      "seedId": "q.desc.music.001",
+      "type": "DESCRIPTION",
+      "topic": "음악 감상",
+      "text": "You mentioned you like listening to music. What kind of music do you enjoy?",
+      "textKo": "음악 듣는 걸 좋아한다고 하셨죠. 어떤 음악을 즐기나요?",
+      "difficulty": 3,
+      "comboGroup": "music"
+    },
+    {
+      "seedId": "q.hab.music.001",
+      "type": "HABIT",
+      "topic": "음악 감상",
+      "text": "When do you usually listen to music? Describe your listening habits.",
+      "textKo": "보통 언제 음악을 듣나요? 음악 감상 습관을 묘사해 주세요.",
+      "difficulty": 3,
+      "comboGroup": "music"
+    },
+    {
+      "seedId": "q.cmp.music.001",
+      "type": "COMPARISON",
+      "topic": "음악 감상",
+      "text": "How has the music you listen to changed from the past to now?",
+      "textKo": "예전에 듣던 음악과 지금 듣는 음악이 어떻게 달라졌나요?",
+      "difficulty": 4,
+      "comboGroup": "music"
+    },
+    {
+      "seedId": "q.desc.gym.001",
+      "type": "DESCRIPTION",
+      "topic": "운동",
+      "text": "You said you work out. Describe the place where you usually exercise.",
+      "textKo": "운동을 한다고 하셨죠. 보통 운동하는 장소를 묘사해 주세요.",
+      "difficulty": 3,
+      "comboGroup": "gym"
+    },
+    {
+      "seedId": "q.hab.gym.001",
+      "type": "HABIT",
+      "topic": "운동",
+      "text": "Describe your exercise routine. How often and what do you do?",
+      "textKo": "운동 루틴을 묘사해 주세요. 얼마나 자주, 무엇을 하나요?",
+      "difficulty": 3,
+      "comboGroup": "gym"
+    },
+    {
+      "seedId": "q.exp.gym.001",
+      "type": "EXPERIENCE",
+      "topic": "운동",
+      "text": "What made you start exercising? Tell me the story.",
+      "textKo": "운동을 시작하게 된 계기가 무엇인가요? 그 이야기를 들려주세요.",
+      "difficulty": 4,
+      "comboGroup": "gym"
+    },
+    {
+      "seedId": "q.cmp.gym.001",
+      "type": "COMPARISON",
+      "topic": "운동",
+      "text": "Compare how much you exercised in the past with how much you exercise now.",
+      "textKo": "과거에 운동하던 양과 지금 운동하는 양을 비교해 주세요.",
+      "difficulty": 4,
+      "comboGroup": "gym"
+    },
+    {
+      "seedId": "q.desc.travel.001",
+      "type": "DESCRIPTION",
+      "topic": "국내여행",
+      "text": "You like traveling in your country. Describe a place you've traveled to that you loved.",
+      "textKo": "국내 여행을 좋아하시죠. 여행했던 곳 중 정말 좋았던 곳을 묘사해 주세요.",
+      "difficulty": 3,
+      "comboGroup": "travel"
+    },
+    {
+      "seedId": "q.hab.travel.001",
+      "type": "HABIT",
+      "topic": "국내여행",
+      "text": "What do you usually do to prepare for a trip? Walk me through it.",
+      "textKo": "여행을 준비할 때 보통 무엇을 하나요? 과정을 이야기해 주세요.",
+      "difficulty": 3,
+      "comboGroup": "travel"
+    },
+    {
+      "seedId": "q.exp.travel.001",
+      "type": "EXPERIENCE",
+      "topic": "국내여행",
+      "text": "Tell me about a memorable trip you took. What happened and how did you feel?",
+      "textKo": "기억에 남는 여행을 이야기해 주세요. 무슨 일이 있었고 어떤 기분이었나요?",
+      "difficulty": 4,
+      "comboGroup": "travel"
+    },
+    {
+      "seedId": "q.cmp.travel.001",
+      "type": "COMPARISON",
+      "topic": "해외여행",
+      "text": "Compare traveling domestically with traveling abroad.",
+      "textKo": "국내 여행과 해외 여행을 비교해 주세요.",
+      "difficulty": 4,
+      "comboGroup": "travel"
+    },
+    {
+      "seedId": "q.rp.info.gym.001",
+      "type": "ROLEPLAY_INFO",
+      "topic": "운동",
+      "text": "I'll give you a situation to act out. You want to join a new gym. Ask the staff three or four questions to get the information you need.",
+      "textKo": "상황극을 하나 드릴게요. 새 헬스장에 등록하려고 합니다. 직원에게 필요한 정보를 얻기 위해 서너 가지 질문을 해 보세요.",
+      "difficulty": 4,
+      "comboGroup": null
+    },
+    {
+      "seedId": "q.rp.info.movie.001",
+      "type": "ROLEPLAY_INFO",
+      "topic": "영화 보기",
+      "text": "You want to watch a movie this weekend. Call the theater and ask three or four questions about showtimes and tickets.",
+      "textKo": "이번 주말에 영화를 보려고 합니다. 영화관에 전화해서 상영 시간과 티켓에 대해 서너 가지 질문을 해 보세요.",
+      "difficulty": 4,
+      "comboGroup": null
+    },
+    {
+      "seedId": "q.rp.sit.movie.001",
+      "type": "ROLEPLAY_SITUATION",
+      "topic": "영화 보기",
+      "text": "You bought movie tickets but something came up and you can't go. Call the theater, explain the situation, and resolve the problem.",
+      "textKo": "영화표를 샀는데 일이 생겨 갈 수 없게 됐습니다. 영화관에 전화해 상황을 설명하고 문제를 해결해 보세요.",
+      "difficulty": 5,
+      "comboGroup": null
+    },
+    {
+      "seedId": "q.rp.sit.cafe.001",
+      "type": "ROLEPLAY_SITUATION",
+      "topic": "카페 가기",
+      "text": "You ordered a drink at a café but received the wrong one. Explain the situation to the staff and ask them to fix it.",
+      "textKo": "카페에서 음료를 주문했는데 다른 게 나왔습니다. 직원에게 상황을 설명하고 해결을 요청해 보세요.",
+      "difficulty": 5,
+      "comboGroup": null
+    },
+    {
+      "seedId": "q.rp.exp.movie.001",
+      "type": "ROLEPLAY_EXPERIENCE",
+      "topic": "영화 보기",
+      "text": "Have you ever had a problem with a ticket or reservation before? Tell me what happened and how you handled it.",
+      "textKo": "예매나 티켓 때문에 문제를 겪은 적이 있나요? 무슨 일이 있었고 어떻게 해결했는지 이야기해 주세요.",
+      "difficulty": 4,
+      "comboGroup": null
+    },
+    {
+      "seedId": "q.unexp.recycling.001",
+      "type": "UNEXPECTED",
+      "topic": "돌발-재활용",
+      "text": "Let's talk about recycling. How do people in your country recycle? Describe the process.",
+      "textKo": "재활용에 대해 이야기해 보죠. 당신 나라에서는 사람들이 어떻게 재활용하나요? 과정을 묘사해 주세요.",
+      "difficulty": 5,
+      "comboGroup": null
+    },
+    {
+      "seedId": "q.unexp.bank.001",
+      "type": "UNEXPECTED",
+      "topic": "돌발-은행",
+      "text": "Tell me about the last time you went to a bank. What did you do there?",
+      "textKo": "마지막으로 은행에 갔던 때를 이야기해 주세요. 거기서 무엇을 했나요?",
+      "difficulty": 4,
+      "comboGroup": null
+    },
+    {
+      "seedId": "q.unexp.transport.001",
+      "type": "UNEXPECTED",
+      "topic": "돌발-교통",
+      "text": "What kind of public transportation do you usually use, and what is it like?",
+      "textKo": "보통 어떤 대중교통을 이용하고, 그건 어떤가요?",
+      "difficulty": 4,
+      "comboGroup": null
+    }
+  ],
+  "expressions": [
+    { "seedId": "e.filler.001", "english": "you know what?", "korean": "그거 알아요? / 있잖아요", "topic": "필러", "note": "화제를 하나로 좁힐 때(General→Singular) 쓰는 필러. 빠르게 발음.", "examples": ["Well, I do a lot of things, but you know what? Let's talk about cooking."] },
+    { "seedId": "e.filler.002", "english": "you know", "korean": "있잖아요 / 알다시피", "topic": "필러", "note": "생각하며 빠르게. 끌면 어색.", "examples": ["My room is, you know, pretty cozy."] },
+    { "seedId": "e.filler.003", "english": "I mean", "korean": "그러니까 / 내 말은", "topic": "필러", "note": "and로 나열하는 대신 자연스럽게 잇기.", "examples": ["It's just so comfy. I mean, it's really relaxing."] },
+    { "seedId": "e.filler.004", "english": "let me see", "korean": "어디 보자", "topic": "필러", "note": "오프닝 다양화용. 매번 다르게 시작.", "examples": ["Let me see... my favorite café is the one near my house."] },
+    { "seedId": "e.filler.005", "english": "to be honest", "korean": "솔직히 말하면", "topic": "필러", "note": "솔직한 단서. 서두보다 뒤쪽에.", "examples": ["To be honest, I can't remember the exact name."] },
+    { "seedId": "e.filler.006", "english": "actually", "korean": "사실은", "topic": "필러", "note": null, "examples": ["Actually, I go there almost every day."] },
+    { "seedId": "e.filler.007", "english": "how can I say", "korean": "뭐랄까", "topic": "필러", "note": "생각을 정리하며 말할 때.", "examples": ["It was, how can I say, totally unforgettable."] },
+    { "seedId": "e.filler.008", "english": "well", "korean": "음, 글쎄요", "topic": "필러", "note": "가장 흔한 오프닝 스타터.", "examples": ["Well, I usually go there on weekends."] },
+    { "seedId": "e.react.001", "english": "that's a tough question", "korean": "어려운 질문이네요", "topic": "리액션", "note": "돌발 문제 시작 리액션.", "examples": ["Hmm, that's a tough question. Let me think for a second."] },
+    { "seedId": "e.react.002", "english": "it's not an easy one", "korean": "쉬운 게 아니네요", "topic": "리액션", "note": null, "examples": ["Oh, recycling? It's not an easy one, but let me try."] },
+    { "seedId": "e.react.003", "english": "oh, you wanna know about", "korean": "아, ~에 대해 알고 싶으시군요", "topic": "리액션", "note": "질문을 받아 되받는 자연스러운 시작.", "examples": ["Oh, you wanna know about my home? Sure."] },
+    { "seedId": "e.concl.001", "english": "long story short", "korean": "간단히 말하면", "topic": "결론", "note": "마무리 마커. 'That's all' 단독 금지.", "examples": ["Long story short, it was the best trip of my life."] },
+    { "seedId": "e.concl.002", "english": "overall", "korean": "전반적으로", "topic": "결론", "note": null, "examples": ["Overall, I'm really happy with my little apartment."] },
+    { "seedId": "e.concl.003", "english": "all in all", "korean": "결국, 다 합쳐서", "topic": "결론", "note": null, "examples": ["All in all, that café is my go-to spot."] },
+    { "seedId": "e.concl.004", "english": "at the end of the day", "korean": "결국에는", "topic": "결론", "note": null, "examples": ["At the end of the day, I just love being at home."] },
+    { "seedId": "e.emo.001", "english": "cozy", "korean": "아늑한", "topic": "감정·묘사", "note": null, "examples": ["My living room is super cozy."] },
+    { "seedId": "e.emo.002", "english": "thrilling", "korean": "짜릿한", "topic": "감정·묘사", "note": null, "examples": ["The movie was absolutely thrilling."] },
+    { "seedId": "e.emo.003", "english": "refreshing", "korean": "상쾌한", "topic": "감정·묘사", "note": null, "examples": ["A morning run is so refreshing."] },
+    { "seedId": "e.emo.004", "english": "exhausting", "korean": "진 빠지는", "topic": "감정·묘사", "note": null, "examples": ["That workout was totally exhausting."] },
+    { "seedId": "e.emo.005", "english": "chill", "korean": "편안한, 느긋한", "topic": "감정·묘사", "note": null, "examples": ["The café has such a chill vibe."] },
+    { "seedId": "e.emo.006", "english": "awesome", "korean": "끝내주는", "topic": "감정·묘사", "note": null, "examples": ["The view was just awesome."] },
+    { "seedId": "e.emo.007", "english": "I'm really into it", "korean": "완전 빠져 있어요", "topic": "감정·묘사", "note": "취미 몰입도 표현.", "examples": ["These days I'm really into hip-hop."] },
+    { "seedId": "e.emo.008", "english": "it means a lot to me", "korean": "나에게 큰 의미예요", "topic": "감정·묘사", "note": null, "examples": ["That place really means a lot to me."] },
+    { "seedId": "e.home.001", "english": "cozy and well-lit", "korean": "아늑하고 채광이 좋은", "topic": "집", "note": "묘사에서 방 분위기.", "examples": ["My living room is cozy and well-lit in the afternoon."] },
+    { "seedId": "e.home.002", "english": "spacious", "korean": "넓은", "topic": "집", "note": null, "examples": ["The kitchen is surprisingly spacious."] },
+    { "seedId": "e.home.003", "english": "homey", "korean": "집 같은, 편안한", "topic": "집", "note": null, "examples": ["My place has a really homey feel."] },
+    { "seedId": "e.home.004", "english": "my go-to spot", "korean": "내가 즐겨 찾는 곳", "topic": "집", "note": null, "examples": ["The couch is my go-to spot for relaxing."] },
+    { "seedId": "e.cafe.001", "english": "a regular", "korean": "단골", "topic": "카페 가기", "note": null, "examples": ["I'm a regular at that café."] },
+    { "seedId": "e.cafe.002", "english": "latte art", "korean": "라떼 아트", "topic": "카페 가기", "note": null, "examples": ["Their latte art is honestly amazing."] },
+    { "seedId": "e.cafe.003", "english": "grab a coffee", "korean": "커피 한잔하다", "topic": "카페 가기", "note": null, "examples": ["I usually grab a coffee before work."] },
+    { "seedId": "e.cafe.004", "english": "cozy vibe", "korean": "아늑한 분위기", "topic": "카페 가기", "note": null, "examples": ["The place has such a cozy vibe."] },
+    { "seedId": "e.movie.001", "english": "blockbuster", "korean": "블록버스터, 대작", "topic": "영화 보기", "note": null, "examples": ["I love a good summer blockbuster."] },
+    { "seedId": "e.movie.002", "english": "plot twist", "korean": "반전", "topic": "영화 보기", "note": null, "examples": ["The plot twist blew my mind."] },
+    { "seedId": "e.movie.003", "english": "binge-watch", "korean": "몰아 보다", "topic": "영화 보기", "note": null, "examples": ["I binge-watched the whole series in one night."] },
+    { "seedId": "e.movie.004", "english": "on the edge of my seat", "korean": "손에 땀을 쥐게 하는", "topic": "영화 보기", "note": null, "examples": ["That scene had me on the edge of my seat."] },
+    { "seedId": "e.music.001", "english": "catchy tune", "korean": "귀에 쏙 들어오는 곡", "topic": "음악 감상", "note": null, "examples": ["It's such a catchy tune."] },
+    { "seedId": "e.music.002", "english": "on repeat", "korean": "계속 반복 재생", "topic": "음악 감상", "note": null, "examples": ["I've had that song on repeat all week."] },
+    { "seedId": "e.music.003", "english": "puts me in a good mood", "korean": "기분을 좋게 해주다", "topic": "음악 감상", "note": null, "examples": ["Upbeat music always puts me in a good mood."] },
+    { "seedId": "e.gym.001", "english": "work up a sweat", "korean": "땀을 흠뻑 흘리다", "topic": "운동", "note": null, "examples": ["I love to work up a sweat in the morning."] },
+    { "seedId": "e.gym.002", "english": "get in shape", "korean": "몸을 만들다", "topic": "운동", "note": null, "examples": ["I started running to get in shape."] },
+    { "seedId": "e.gym.003", "english": "hit the gym", "korean": "헬스장에 가다", "topic": "운동", "note": null, "examples": ["I hit the gym three times a week."] },
+    { "seedId": "e.gym.004", "english": "burn off stress", "korean": "스트레스를 풀다", "topic": "운동", "note": null, "examples": ["Exercise helps me burn off stress."] },
+    { "seedId": "e.travel.001", "english": "get away", "korean": "떠나다, 벗어나다", "topic": "국내여행", "note": null, "examples": ["I just needed to get away for a weekend."] },
+    { "seedId": "e.travel.002", "english": "go sightseeing", "korean": "관광하다", "topic": "국내여행", "note": null, "examples": ["We spent the whole day sightseeing."] },
+    { "seedId": "e.travel.003", "english": "local food", "korean": "현지 음식", "topic": "해외여행", "note": null, "examples": ["Trying the local food is the best part."] },
+    { "seedId": "e.travel.004", "english": "a change of scenery", "korean": "기분 전환, 새로운 풍경", "topic": "국내여행", "note": null, "examples": ["A change of scenery really recharges me."] },
+    { "seedId": "e.rp.001", "english": "I'm calling to ask about", "korean": "~에 대해 문의하려고 전화했어요", "topic": "롤플레이", "note": "RP11 정보 요청 오프닝.", "examples": ["Hi, I'm calling to ask about your membership plans."] },
+    { "seedId": "e.rp.002", "english": "would it be possible to", "korean": "~하는 게 가능할까요?", "topic": "롤플레이", "note": "RP12 상황 해결 요청.", "examples": ["Would it be possible to reschedule my reservation?"] },
+    { "seedId": "e.rp.003", "english": "something came up", "korean": "일이 좀 생겼어요", "topic": "롤플레이", "note": "상황 설명용 구체적 이유.", "examples": ["I'm so sorry, but something came up and I can't make it."] },
+    { "seedId": "e.mp.001", "english": "here's the thing", "korean": "그게 말이죠 (요점을 던질 때)", "topic": "MP", "note": "MP를 자연스럽게 꺼내는 신호.", "examples": ["Here's the thing — I'm a total homebody."] }
+  ],
+  "knowledgeNotes": [
+    {
+      "seedId": "n.strategy.mp.001",
+      "title": "MP(Main Point) 구조",
+      "bodyMarkdown": "답변 첫머리에 요점 한 문장(MP)을 던진다. **What + Feeling + Why**로 구성. 채점관에게 말할 내용을 명확히 인지시키고, 답을 짧고 체계적으로 만든다.\n\n순서: 초초반(General→Singular) → MP → 감정 기반 전개 → 결론.\n\n오픽에서는 길게 말하기보다 **짧고 깔끔**하게가 훨씬 유리하다.",
+      "tags": ["전략", "MP", "구조"],
+      "sourceBook": "오픽노잼"
+    },
+    {
+      "seedId": "n.strategy.general.001",
+      "title": "General → Singular (원픽 좁히기)",
+      "bodyMarkdown": "MP보다 먼저, 답변 첫 **20초 안에** 일반적 언급에서 하나의 구체적 대상으로 좁혀 들어간다.\n\n예) \"Well, I do a lot of things, but you know what? Let's talk about cooking.\"\n\n여러 개를 늘어놓지 말고 **하나(원픽)**를 골라 거기에 집중한다.",
+      "tags": ["전략", "원픽", "초초반"],
+      "sourceBook": "오픽노잼"
+    },
+    {
+      "seedId": "n.strategy.filler.001",
+      "title": "필러(Filler) 목록과 용법",
+      "bodyMarkdown": "대표 필러: **You know / I mean / Like / well / let me see / to be honest / actually**.\n\n원칙:\n- 필러는 **'샷 추가'** — 본체(문장)가 있어야 하는 부가물. **필러 뒤 침묵은 감점**.\n- 막히면 많이 써도 되지만, 실력이 되면 필러 없는 답이 최선.\n- \"You know\"는 빠르게 발음. 끌면 어색.\n- 역할: **스크립트 냄새(암기 티) 제거**.",
+      "tags": ["발화기법", "필러"],
+      "sourceBook": "오픽노잼"
+    },
+    {
+      "seedId": "n.strategy.opening.001",
+      "title": "첫 5초 오프닝 다양화",
+      "bodyMarkdown": "채점관은 답변 **첫 5초**에서 암기 여부를 가장 잘 감지한다. 시작 방식을 여러 개 준비해 **매번 다르게** 시작하라.\n\n자연스러운 스타터: Well... / Oh, you wanna know about... / You know... / Let me see... / Alright... / How can I say...",
+      "tags": ["발화기법", "오프닝", "스크립트반대"],
+      "sourceBook": "오픽노잼"
+    },
+    {
+      "seedId": "n.strategy.type.001",
+      "title": "유형별 MP 규칙",
+      "bodyMarkdown": "- **묘사**: MP → 어떻게 느끼는지 → 왜. 현재시제. 콤보 1번이니 소재를 다 쓰지 말 것.\n- **습관**: 행동적(behavioral) MP (예: \"전 은행 갈 때마다 지갑을 꼭 챙겨요\") → before/but now 간단 비교 → 결론.\n- **과거 경험**: 시간순 나열 금지. 클라이맥스(사실+느낌)를 MP로 먼저 → 디테일 → 결론.\n- **비교(시간)**: 현재에만 집중한 MP → 과거 → 변화 계기. 비대칭으로.",
+      "tags": ["전략", "유형별", "MP"],
+      "sourceBook": "오픽노잼"
+    },
+    {
+      "seedId": "n.strategy.onepick.001",
+      "title": "원픽 · 1:1 원칙",
+      "bodyMarkdown": "여러 가지를 묻는 질문이라도 **한 가지에 약 99%**, 나머지는 1%로 압축한다. 하위 질문에 **다 답하면 오히려 감점**된다.\n\n채널 용어로 '오픽 1:1 가이드' — 질문 하나에 답 하나.",
+      "tags": ["전략", "원픽", "채점기준"],
+      "sourceBook": "오픽노잼"
+    },
+    {
+      "seedId": "n.strategy.length.001",
+      "title": "답변 길이 교리",
+      "bodyMarkdown": "**양방향 제약**: 너무 짧으면 AL 실력이어도 IH에 머물고, 이것저것 많이 늘어놓으면 점수가 떨어진다.\n\n길이 자체를 목표로 삼지 말고 **간결성 + 요점 전달**에 집중. 말이 막히면 길게 끌지 말고 바로 결론으로 점프.",
+      "tags": ["채점기준", "길이"],
+      "sourceBook": "오픽노잼"
+    },
+    {
+      "seedId": "n.strategy.imrules.001",
+      "title": "IM 시리즈 핵심 규칙",
+      "bodyMarkdown": "- 한 가지 주제만(원픽).\n- 묘사·감정 단어 2개를 **and로 나열 금지** — 필러로 자연스럽게.\n- 단어 틀리면 즉시 **자기수정** (감점 아니라 가점).\n- 채점관(Ava)에게 **역질문 금지** (필요하면 수사적 질문).\n- 쉬운 단어만. 한 문장에 같은 단어 반복 금지.\n- 솔직한 변명은 서두가 아니라 마무리에.",
+      "tags": ["전략", "IM", "규칙"],
+      "sourceBook": "오픽노잼"
+    },
+    {
+      "seedId": "n.strategy.roleplay.001",
+      "title": "롤플레이 전략 (감정·연기)",
+      "bodyMarkdown": "롤플레이(RP11/12/13)는 별도 유형. **연기와 감정**이 유창함 신호. 한국식 밋밋한 톤은 원어민 귀엔 어색 — 살짝 오버해도 좋다.\n\n- RP11(정보요청): 인사 → 목적 → 질문 3~4개.\n- RP12(상황해결): 상황 설명 → 구체적 이유(예: I caught a cold) → 대안 요청. 긍정적 태도로 주도.\n- 감정 없이 답하면 감점.",
+      "tags": ["전략", "롤플레이"],
+      "sourceBook": "오픽노잼"
+    },
+    {
+      "seedId": "n.strategy.intro.001",
+      "title": "자기소개 & 결론 마커",
+      "bodyMarkdown": "**자기소개**: 프리스타일. \"my name is\" 대신 \"I'm Rachel\" 식으로 자연스럽게. 마무리 예: \"that's pretty much all I have to say about myself.\"\n\n**결론 마커**: Long story short / Overall / All in all / At the end of the day. 'That's all' 단독으로 끝내지 말 것.",
+      "tags": ["전략", "자기소개", "결론"],
+      "sourceBook": "오픽노잼"
+    }
+  ]
+}

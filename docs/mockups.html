@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPIc 앱 화면 목업 v1</title>
+<style>
+  :root {
+    --pg-bg: #f4f5f8;
+    --pg-card: #ffffff;
+    --pg-text: #1d2130;
+    --pg-muted: #5b6172;
+    --pg-line: #dcdfe8;
+    --pg-accent: #4355b9;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --pg-bg: #14161c;
+      --pg-card: #1d2029;
+      --pg-text: #e8eaf2;
+      --pg-muted: #9aa1b5;
+      --pg-line: #2e3342;
+      --pg-accent: #aec1ff;
+    }
+  }
+  :root[data-theme="dark"] {
+    --pg-bg: #14161c; --pg-card: #1d2029; --pg-text: #e8eaf2;
+    --pg-muted: #9aa1b5; --pg-line: #2e3342; --pg-accent: #aec1ff;
+  }
+  :root[data-theme="light"] {
+    --pg-bg: #f4f5f8; --pg-card: #ffffff; --pg-text: #1d2130;
+    --pg-muted: #5b6172; --pg-line: #dcdfe8; --pg-accent: #4355b9;
+  }
+
+  body {
+    background: var(--pg-bg);
+    color: var(--pg-text);
+    font-family: "Roboto", "Noto Sans KR", "Apple SD Gothic Neo", system-ui, sans-serif;
+    line-height: 1.55;
+    margin: 0;
+    padding: 48px 24px 80px;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+
+  header.page { max-width: 640px; margin-bottom: 12px; }
+  .eyebrow {
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--pg-accent); font-weight: 700; margin: 0 0 10px;
+  }
+  h1 {
+    font-size: clamp(26px, 4vw, 34px); line-height: 1.2; margin: 0 0 12px;
+    font-weight: 800; text-wrap: balance; letter-spacing: -0.01em;
+  }
+  .lede { color: var(--pg-muted); margin: 0 0 10px; font-size: 15px; }
+  .meta {
+    font-size: 12.5px; color: var(--pg-muted);
+    border-top: 1px solid var(--pg-line); padding-top: 12px; margin-top: 18px;
+  }
+  .meta b { color: var(--pg-text); font-weight: 600; }
+
+  .grid {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 52px 24px;
+    justify-items: center;
+  }
+  figure.shot { margin: 0; width: 300px; }
+  .shot-label {
+    display: flex; align-items: baseline; gap: 8px; margin: 0 2px 10px;
+  }
+  .shot-num {
+    font-size: 11px; font-weight: 800; color: var(--pg-accent);
+    letter-spacing: 0.08em;
+  }
+  .shot-title { font-size: 14.5px; font-weight: 700; }
+  .shot-route { font-size: 11px; color: var(--pg-muted); margin-left: auto; }
+  figcaption {
+    font-size: 12.5px; color: var(--pg-muted); margin: 12px 2px 0;
+  }
+
+  /* ---------- phone frame ---------- */
+  .phone {
+    width: 300px; box-sizing: border-box;
+    background: #101218; border-radius: 30px; padding: 9px;
+    box-shadow: 0 12px 32px rgba(15, 18, 40, 0.22), 0 2px 6px rgba(15, 18, 40, 0.18);
+  }
+  .screen {
+    /* M3 라이트 팔레트 (인디고 시드) — 페이지 테마와 무관하게 고정 */
+    --sf: #faf8ff;           /* surface */
+    --sf-1: #f0edf8;         /* surfaceContainer */
+    --sf-2: #e6e3f0;         /* surfaceContainerHigh */
+    --sv: #e3e1ec;           /* surfaceVariant */
+    --on: #1b1b21;           /* onSurface */
+    --on-var: #46464f;       /* onSurfaceVariant */
+    --outline: #c7c5d4;
+    --pri: #4355b9;          /* primary */
+    --on-pri: #ffffff;
+    --pri-ct: #dee0ff;       /* primaryContainer */
+    --on-pri-ct: #001159;
+    --sec-ct: #e2e0f9;
+    --err: #ba1a1a;
+    --rec: #d93636;
+    --ok: #1f7a3f;
+    --ok-ct: #d9f2e0;
+    background: var(--sf); color: var(--on);
+    border-radius: 22px; overflow: hidden;
+    height: 622px; display: flex; flex-direction: column;
+    font-size: 12px;
+  }
+  .statusbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 16px 4px; font-size: 10.5px; font-weight: 600; color: var(--on);
+  }
+  .sb-icons { display: flex; gap: 4px; align-items: center; }
+  .sb-bar { width: 3px; border-radius: 1px; background: var(--on); }
+  .sb-batt {
+    width: 16px; height: 8px; border: 1px solid var(--on);
+    border-radius: 2px; position: relative;
+  }
+  .sb-batt::after {
+    content: ""; position: absolute; inset: 1px 4px 1px 1px;
+    background: var(--on); border-radius: 1px;
+  }
+  .appbar {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 16px 8px; font-size: 16px; font-weight: 700;
+  }
+  .appbar .sub { font-size: 10.5px; font-weight: 500; color: var(--on-var); margin-top: 1px; }
+  .content { flex: 1; padding: 4px 14px 12px; overflow: hidden; display: flex; flex-direction: column; gap: 10px; }
+
+  .navbar {
+    display: flex; justify-content: space-around; align-items: center;
+    background: var(--sf-1); padding: 8px 4px 6px;
+  }
+  .nav-item { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 9.5px; color: var(--on-var); min-width: 48px; }
+  .nav-item svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+  .nav-item.active { color: var(--on-pri-ct); font-weight: 700; }
+  .nav-item.active .pill {
+    background: var(--pri-ct); border-radius: 12px; padding: 2px 12px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-item .pill { padding: 2px 12px; display: flex; }
+  .gesture { height: 16px; display: flex; align-items: center; justify-content: center; background: var(--sf-1); }
+  .gesture::after { content: ""; width: 96px; height: 4px; border-radius: 2px; background: var(--outline); }
+  .screen > .gesture:last-child { background: var(--sf); }
+  .navbar + .gesture { background: var(--sf-1); }
+
+  /* ---------- M3 컴포넌트 ---------- */
+  .card {
+    background: var(--sf-1); border-radius: 14px; padding: 12px 14px;
+  }
+  .card.hi { background: var(--pri-ct); color: var(--on-pri-ct); }
+  .card-title { font-size: 12.5px; font-weight: 700; margin-bottom: 4px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border-radius: 20px; padding: 8px 16px; font-size: 12px; font-weight: 600;
+  }
+  .btn.filled { background: var(--pri); color: var(--on-pri); }
+  .btn.tonal { background: var(--sec-ct); color: var(--on-pri-ct); }
+  .btn.outlined { border: 1px solid var(--outline); color: var(--pri); }
+  .btn.wide { width: 100%; box-sizing: border-box; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    border: 1px solid var(--outline); border-radius: 8px;
+    padding: 4px 10px; font-size: 11px; color: var(--on-var); font-weight: 500;
+  }
+  .chip.sel { background: var(--sec-ct); border-color: transparent; color: var(--on-pri-ct); font-weight: 700; }
+  .seg { display: flex; border: 1px solid var(--outline); border-radius: 20px; overflow: hidden; }
+  .seg > div { flex: 1; text-align: center; padding: 7px 0; font-size: 11.5px; font-weight: 600; color: var(--on-var); }
+  .seg > .on { background: var(--sec-ct); color: var(--on-pri-ct); }
+  .list-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 2px; border-bottom: 1px solid var(--sv);
+  }
+  .list-row:last-child { border-bottom: none; }
+  .row-main { flex: 1; min-width: 0; }
+  .row-t { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row-s { font-size: 10.5px; color: var(--on-var); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .badge {
+    font-size: 10px; font-weight: 800; border-radius: 6px; padding: 2px 7px;
+    background: var(--pri-ct); color: var(--on-pri-ct); flex: none;
+  }
+  .badge.ok { background: var(--ok-ct); color: var(--ok); }
+  .searchbar {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--sf-2); border-radius: 20px; padding: 8px 14px;
+    color: var(--on-var); font-size: 11.5px;
+  }
+  .searchbar svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; }
+  .sect-label {
+    font-size: 10px; letter-spacing: 0.1em; font-weight: 700;
+    color: var(--on-var); text-transform: uppercase; margin: 2px 2px -4px;
+  }
+
+  /* 녹음/파형 */
+  .mic-btn {
+    width: 62px; height: 62px; border-radius: 50%;
+    background: var(--rec); color: #fff; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 0 8px rgba(217, 54, 54, 0.14);
+    margin: 0 auto;
+  }
+  .mic-btn svg { width: 26px; height: 26px; fill: #fff; }
+  .wave { display: flex; align-items: center; justify-content: center; gap: 3px; height: 30px; }
+  .wave i { width: 3px; border-radius: 2px; background: var(--pri); display: block; }
+  .timer { text-align: center; font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+  .rec-tag { display: flex; justify-content: center; align-items: center; gap: 6px; font-size: 10.5px; color: var(--rec); font-weight: 700; }
+  .rec-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--rec); }
+  @media (prefers-reduced-motion: no-preference) {
+    .rec-dot { animation: blink 1.1s ease-in-out infinite; }
+    .cursor { animation: blink 0.9s step-end infinite; }
+  }
+  @keyframes blink { 50% { opacity: 0.15; } }
+
+  /* 채점 결과 */
+  .grade-hero { text-align: center; padding: 10px 0 4px; }
+  .grade-big {
+    display: inline-block; font-size: 30px; font-weight: 900; letter-spacing: 0.01em;
+    background: var(--pri-ct); color: var(--on-pri-ct);
+    border-radius: 16px; padding: 6px 22px;
+  }
+  .score-row { display: flex; align-items: center; gap: 8px; font-size: 10.5px; padding: 3px 0; }
+  .score-row .lab { width: 52px; color: var(--on-var); flex: none; }
+  .track { flex: 1; height: 6px; border-radius: 3px; background: var(--sv); overflow: hidden; }
+  .fill { height: 100%; border-radius: 3px; background: var(--pri); }
+  .score-row .val { width: 12px; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .corr { font-size: 11px; padding: 6px 0; border-bottom: 1px solid var(--sv); }
+  .corr:last-child { border-bottom: none; }
+  .corr .bad { color: var(--err); text-decoration: line-through; }
+  .corr .good { color: var(--ok); font-weight: 700; }
+  .corr .why { color: var(--on-var); font-size: 10px; margin-top: 1px; }
+
+  /* 플래시카드 */
+  .flash {
+    background: var(--pri-ct); color: var(--on-pri-ct);
+    border-radius: 18px; flex: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 10px; padding: 18px; text-align: center;
+  }
+  .flash .en { font-size: 19px; font-weight: 800; text-wrap: balance; }
+  .flash .hint { font-size: 10.5px; opacity: 0.75; }
+  .progress-line { height: 5px; border-radius: 3px; background: var(--sv); overflow: hidden; }
+  .progress-line i { display: block; height: 100%; background: var(--pri); border-radius: 3px; }
+
+  /* 스크립트 / 문서 */
+  .doc {
+    background: var(--sf-1); border-radius: 14px; padding: 12px 14px;
+    font-size: 11px; line-height: 1.65; flex: 1; overflow: hidden;
+  }
+  .cursor { display: inline-block; width: 2px; height: 12px; background: var(--pri); vertical-align: -2px; }
+  .kw { background: var(--sec-ct); border-radius: 5px; padding: 1px 7px; font-weight: 700; font-size: 10.5px; color: var(--on-pri-ct); }
+  .blank {
+    display: inline-block; width: 46px; height: 9px; border-radius: 4px;
+    background: var(--sv); vertical-align: middle;
+  }
+  .tag { font-size: 9.5px; font-weight: 700; color: var(--pri); background: var(--sec-ct); border-radius: 5px; padding: 2px 6px; }
+
+  /* 영화 대본 — diff/화자 */
+  .w-ok { color: var(--ok); font-weight: 700; }
+  .w-miss { color: var(--err); text-decoration: underline dotted; }
+  .spk {
+    font-size: 9px; font-weight: 800; letter-spacing: 0.06em;
+    background: var(--sec-ct); color: var(--on-pri-ct);
+    border-radius: 5px; padding: 2px 7px; flex: none;
+  }
+  .line-card { background: var(--sf-1); border-radius: 12px; padding: 9px 12px; }
+  .line-card.mine { background: var(--pri-ct); color: var(--on-pri-ct); }
+  .tts-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 9.5px; color: var(--pri); font-weight: 700; }
+  .tts-tag svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+  footer.page {
+    margin-top: 56px; border-top: 1px solid var(--pg-line); padding-top: 18px;
+    font-size: 13px; color: var(--pg-muted); max-width: 640px;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="page">
+    <p class="eyebrow">OPIc 학습 앱 · 설계 목업 v1</p>
+    <h1>화면 예상 모습 — 13개 핵심 화면</h1>
+    <p class="lede">
+      Architecture.md의 화면 맵(§3)을 눈으로 확인하기 위한 논의용 프로토타입입니다.
+      확정 디자인이 아니며, 배치·문구·기능 단위로 피드백을 받아 수정합니다.
+    </p>
+    <p class="meta">
+      <b>기준</b>: Material 3 · 인디고 시드(런처 아이콘과 동일) · 라이트 테마 기준
+      (실제 앱은 Android 12+ 다이나믹 컬러 적용) &nbsp;·&nbsp; <b>2026-07-24</b>
+    </p>
+  </header>
+
+  <div class="grid">
+
+    <!-- ① 홈 대시보드 -->
+    <figure class="shot">
+      <div class="shot-label"><span class="shot-num">01</span><span class="shot-title">홈 대시보드</span><span class="shot-route">home</span></div>
+      <div class="phone"><div class="screen">
+        <div class="statusbar"><span>9:41</span><span class="sb-icons"><i class="sb-bar" style="height:5px"></i><i class="sb-bar" style="height:7px"></i><i class="sb-bar" style="height:9px"></i><i class="sb-batt"></i></span></div>
+        <div class="appbar"><div>안녕하세요, 민철님 <div class="sub">목표 IH · 연속 학습 6일차</div></div></div>
+        <div class="content">
+          <div class="card hi">
+            <div class="card-title">오늘의 표현 복습</div>
+            <div style="font-size:11px; margin-bottom:8px;">12개 표현이 복습을 기다리고 있어요</div>
+            <span class="btn filled" style="padding:6px 14px; font-size:11px;">복습 시작</span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <span class="btn tonal" style="flex:1;">모의고사</span>
+            <span class="btn outlined" style="flex:1;">랜덤 1문제</span>
+          </div>
+          <div class="sect-label">최근 연습</div>
+          <div class="card" style="padding:4px 14px;">
+            <div class="list-row"><div class="row-main"><div class="row-t">집 묘사 — 말하기</div><div class="row-s">오늘 · 1분 12초</div></div><span class="badge">IM2</span></div>
+            <div class="list-row"><div class="row-main"><div class="row-t">카페 경험 — 말하기</div><div class="row-s">어제 · 58초</div></div><span class="badge">IM1</span></div>
+            <div class="list-row"><div class="row-main"><div class="row-t">재활용(돌발) — 작문</div><div class="row-s">7/22 · 채점 대기</div></div><span class="badge" style="background:var(--sv); color:var(--on-var);">—</span></div>
+          </div>
+        </div>
+        <div class="navbar">
+          <div class="nav-item active"><span class="pill"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg></span>홈</div>
+          <div class="nav-item"><span class="pill"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>연습</div>
+          <div class="nav-item"><span class="pill"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5"/></svg></span>대본</div>
+          <div class="nav-item"><span class="pill"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 0-2 2zM19 16H6a2 2 0 0 0-2 2"/></svg></span>노트</div>
+          <div class="nav-item"><span class="pill"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></span>더보기</div>
+        </div>
+        <div class="gesture"></div>
+      </div></div>
+      <figcaption>SRS 복습 큐·최근 연습·바로가기를 한 화면에. 채점 대기 항목(오프라인 저장분)도 여기서 재시도.</figcaption>
+    </figure>
+
+    <!-- ② 연습 허브 -->
+    <figure class="shot">
+      <div class="shot-label"><span class="shot-num">02</span><span class="shot-title">연습 허브</span><span class="shot-route">practiceHub</span></div>
+      <div class="phone"><div class="screen">
+        <div class="statusbar"><span>9:41</span><span class="sb-icons"><i class="sb-bar" style="height:5px"></i><i class="sb-bar" style="height:7px"></i><i class="sb-bar" style="height:9px"></i><i class="sb-batt"></i></span></div>
+        <div class="appbar">연습</div>
+        <div class="content">
+          <div class="seg"><div class="on">말하기</div><div>문장 만들기</div></div>
+          <div class="sect-label">문제 유형</div>
+          <div class="chip-row">
+            <span class="chip sel">전체</span><span class="chip">묘사</span><span class="chip">습관</span>
+            <span class="chip">경험</span><span class="chip">비교</span><span class="chip">롤플레이</span><span class="chip">돌발</span>
+          </div>
+          <div class="sect-label">내 서베이 주제</div>
+          <div class="chip-row">
+            <span class="chip sel">집</span><span class="chip sel">카페 가기</span><span class="chip">영화 보기</span>
+            <span class="chip sel">음악 감상</span><span class="chip">국내여행</span><span class="chip">조깅</span>
+          </div>
+          <div class="card">
+            <div class="card-title">콤보 세트 연습</div>
+            <div style="font-size:10.5px; color:var(--on-var); margin-bottom:6px;">한 주제로 묘사 → 경험 → 비교 3연속. 실제 출제 패턴 그대로.</div>
+            <span class="btn tonal" style="padding:6px 14px; font-size:11px;">집 콤보 시작</span>
+          </div>
+          <div style="margin-top:auto;"><span class="btn filled wide">랜덤 1문제 시작</span></div>
+        </div>
+        <div class="navbar">
+          <div class="nav-item"><span class="pill"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg></span>홈</div>
+          <div class="nav-item active"><span class="pill"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>연습</div>
+          <div class="nav-item"><span class="pill"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5"/></svg></span>대본</div>
+          <div class="nav-item"><span class="pill"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 0-2 2zM19 16H6a2 2 0 0 0-2 2"/></svg></span>노트</div>
+          <div class="nav-item"><span class="pill"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></span>더보기</div>
+        </div>
+        <div class="gesture"></div>
+      </div></div>
+      <figcaption>말하기/작문 전환 + 유형·주제 필터 + 콤보 세트. 서베이 주제는 설정에서 고른 것만 노출.</figcaption>
+    </figure>
+
+    <!-- ③ 말하기 연습 세션 -->
+    <figure class="shot">
+      <div class="shot-label"><span class="shot-num">03</span><span class="shot-title">말하기 연습 — 녹음 중</span><span class="shot-route">practiceSession</span></div>
+      <div class="phone"><div class="screen">
+        <div class="statusbar"><span>9:41</span><span class="sb-icons"><i class="sb-bar" style="height:5px"></i><i class="sb-bar" style="height:7px"></i><i class="sb-bar" style="height:9px"></i><i class="sb-batt"></i></span></div>
+        <div class="appbar" style="font-size:13px;">묘사 · 집 <span class="sub" style="margin-left:auto; font-size:10.5px;">해석 보기</span></div>
+        <div class="content">
+          <div class="card">
+            <div style="font-size:12.5px; line-height:1.55; font-weight:600;">
+              I would like to know where you live. Describe your home to me in as much detail as possible.
+            </div>
+          </div>
+          <div class="rec-tag"><span class="rec-dot"></span>녹음 중 · 실시간 전사</div>
+          <div class="timer">00:47</div>
+          <div class="wave">
+            <i style="height:8px"></i><i style="height:14px"></i><i style="height:22px"></i><i style="height:12px"></i>
+            <i style="height:26px"></i><i style="height:18px"></i><i style="height:9px"></i><i style="height:20px"></i>
+            <i style="height:28px"></i><i style="height:13px"></i><i style="height:7px"></i><i style="height:17px"></i>
+            <i style="height:23px"></i><i style="height:10px"></i><i style="height:15px"></i>
+          </div>
+          <div class="doc" style="flex:1;">
+            <span style="color:var(--on-var); font-size:9.5px; letter-spacing:0.08em; font-weight:700;">TRANSCRIPT</span><br>
+            I live in an apartment in Seoul with my family. My favorite place is the living room because it is cozy and well-lit. On weekends I usually<span class="cursor"></span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <span class="btn outlined" style="flex:1;">다시 녹음</span>
+            <span class="btn filled" style="flex:1.4;">답변 완료</span>
+          </div>
+        </div>
+        <div class="gesture"></div>
+      </div></div>
+      <figcaption>녹음 + SpeechRecognizer(en-US) 실시간 전사. 마이크 동시 점유 불가 기기는 전사 우선/녹음 우선 모드로 폴백.</figcaption>
+    </figure>
+
+    <!-- ④ AI 채점 결과 -->
+    <figure class="shot">
+      <div class="shot-label"><span class="shot-num">04</span><span class="shot-title">AI 채점 결과</span><span class="shot-route">practiceResult</span></div>
+      <div class="phone"><div class="screen">
+        <div class="statusbar"><span>9:41</span><span class="sb-icons"><i class="sb-bar" style="height:5px"></i><i class="sb-bar" style="height:7px"></i><i class="sb-bar" style="height:9px"></i><i class="sb-batt"></i></span></div>
+        <div class="appbar" style="font-size:13px;">채점 결과 <span class="sub" style="margin-left:auto;">claude-opus-4-8</span></div>
+        <div class="content" style="gap:8px;">
+          <div class="grade-hero">
+            <div class="grade-big">IM2</div>
+            <div style="font-size:10.5px; color:var(--on-var); margin-top:4px;">예상 등급 · 목표 IH까지 한 단계</div>
+          </div>
+          <div class="chip-row" style="justify-content:center;">
+            <span class="chip" style="border-color:var(--ok); color:var(--ok); font-weight:700;">MP ✓</span>
+            <span class="chip" style="border-color:var(--ok); color:var(--ok); font-weight:700;">원픽 ✓</span>
+            <span class="chip" style="border-color:var(--err); color:var(--err); font-weight:700;">결론 ✗</span>
+            <span class="chip" style="border-color:var(--err); color:var(--err); font-weight:700;">and 나열 ✗</span>
+          </div>
+          <div class="card" style="padding:10px 14px;">
+            <div class="score-row"><span class="lab">과제 수행</span><span class="track"><span class="fill" style="width:80%"></span></span><span class="val">4</span></div>
+            <div class="score-row"><span class="lab">유창성</span><span class="track"><span class="fill" style="width:60%"></span></span><span class="val">3</span></div>
+            <div class="score-row"><span class="lab">문법</span><span class="track"><span class="fill" style="width:60%"></span></span><span class="val">3</span></div>
+            <div class="score-row"><span class="lab">어휘</span><span class="track"><span class="fill" style="width:80%"></span></span><span class="val">4</span></div>
+            <div class="score-row"><span class="lab">구성력</span><span class="track"><span class="fill" style="width:60%"></span></span><span class="val">3</span></div>
+          </div>
+          <div class="sect-label">교정 2건</div>
+          <div class="card" style="padding:6px 14px;">
+            <div class="corr">
+              <span class="bad">I am live in an apartment</span> → <span class="good">I live in an apartment</span>
+              <div class="why">현재시제 be동사 중복 — 상태 동사는 be 없이 씁니다</div>
+            </div>
+            <div class="corr">
+              <span class="bad">more comfortable than before house</span> → <span class="good">more comfortable than my previous house</span>
+              <div class="why">비교 대상은 명사구로 — before는 명사를 수식할 수 없어요</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; margin-top:auto;">
+            <span class="btn tonal" style="flex:1;">개선 답변 보기</span>
+            <span class="btn outlined" style="flex:1;">다음 문제</span>
+          </div>
+        </div>
+        <div class="gesture"></div>
+      </div></div>
+      <figcaption>등급 + <b>오픽노잼 체크리스트</b>(MP·원픽·결론·and 나열 등) + 5축 점수 + 교정 + 개선 답변(MP→전개→결론 재작성). 원본 JSON은 기록에 보존.</figcaption>
+    </figure>
+
+    <!-- ⑤ SRS 플래시카드 -->
+    <figure class="shot">
+      <div class="shot-label"><span class="shot-num">05</span><span class="shot-title">표현 복습 — SRS 카드</span><span class="shot-route">srsReview</span></div>
+      <div class="phone"><div class="screen">
+        <div class="statusbar"><span>9:41</span><span class="sb-icons"><i class="sb-bar" style="height:5px"></i><i class="sb-bar" style="height:7px"></i><i class="sb-bar" style="height:9px"></i><i class="sb-batt"></i></span></div>
+        <div class="appbar" style="font-size:13px;">오늘의 복습 <span class="sub" style="margin-left:auto; font-variant-numeric:tabular-nums;">3 / 12</span></div>
+        <div class="content">
+          <div class="progress-line"><i style="width:25%"></i></div>
+          <div class="flash">
+            <span class="tag" style="background:rgba(255,255,255,0.5);">집 · 묘사</span>
+            <div class="en">cozy and well-lit</div>
+            <div class="hint">탭해서 뜻과 예문 보기</div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <span class="btn outlined" style="flex:1; color:var(--err); border-color:var(--err);">몰랐어요</span>
+            <span class="btn filled" style="flex:1; background:var(--ok);">알았어요</span>
+          </div>
+        </div>
+        <div class="gesture"></div>
+      </div></div>
+      <figcaption>간이 SM-2: "알았다/몰랐다" 2버튼만. 복습 간격은 표현 엔티티의 SRS 필드로 자동 계산.</figcaption>
+    </figure>
+
+    <!-- ⑥ 스크립트 생성 (스트리밍) -->
+    <figure class="shot">
+      <div class="shot-label"><span class="shot-num">06</span><span class="shot-title">아이디어 뱅크 — 아웃라인 생성</span><span class="shot-route">scriptEdit</span></div>
+      <div class="phone"><div class="screen">
+        <div class="statusbar"><span>9:41</span><span class="sb-icons"><i class="sb-bar" style="height:5px"></i><i class="sb-bar" style="height:7px"></i><i class="sb-bar" style="height:9px"></i><i class="sb-batt"></i></span></div>
+        <div class="appbar" style="font-size:13px;">새 스크립트</div>
+        <div class="content">
+          <div class="chip-row"><span class="chip sel">카페 가기</span><span class="chip sel">경험</span></div>
+          <div class="card" style="padding:10px 14px;">
+            <div style="font-size:10px; color:var(--on-var); font-weight:700; letter-spacing:0.06em; margin-bottom:3px;">내 아이디어</div>
+            <div style="font-size:11px;">동네 단골 카페, 시험공부하다 노트북 쏟을 뻔한 얘기, 사장님이 리필 줬음</div>
+          </div>
+          <div class="doc">
+            <span style="color:var(--pri); font-size:9.5px; font-weight:700; letter-spacing:0.08em;">CLAUDE 생성 중…</span><br>
+            One memorable experience I had at my neighborhood café happened last spring, while I was cramming for an exam.
+            I had my laptop, three empty cups, and absolutely no sense of my surroundings — so when I reached for my phone,
+            I nearly knocked my coffee right onto the keyboard. The owner saw the whole thing and<span class="cursor"></span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <span class="btn outlined" style="flex:1;">중지</span>
+            <span class="btn filled" style="flex:1.4;">저장하고 키워드 뽑기</span>
+          </div>
+        </div>
+        <div class="gesture"></div>
+      </div></div>
+      <figcaption>아이디어 입력 → MP·키워드·핵심 표현 아웃라인을 스트리밍 생성 (완성문은 참고용 — 통암기 지양). 저장 시 리텔링용 키워드 자동 추출.</figcaption>
+    </figure>
+
+    <!-- ⑦ 스크립트 암기 모드 -->
+    <figure class="shot">
+      <div class="shot-label"><span class="shot-num">07</span><span class="shot-title">키워드 리텔링 모드</span><span class="shot-route">scriptRetell</span></div>
+      <div class="phone"><div class="screen">
+        <div class="statusbar"><span>9:41</span><span class="sb-icons"><i class="sb-bar" style="height:5px"></i><i class="sb-bar" style="height:7px"></i><i class="sb-bar" style="height:9px"></i><i class="sb-batt"></i></span></div>
+        <div class="appbar" style="font-size:13px;">암기 모드 <span class="sub" style="margin-left:auto;">카페 경험 v3</span></div>
+        <div class="content">
+          <div class="card" style="font-size:10.5px; color:var(--on-var);">키워드 힌트만 보고 소리 내어 말해보세요. 막히면 문장을 탭해 원문을 확인합니다.</div>
+          <div class="doc" style="line-height:2.1;">
+            <span class="kw">neighborhood café</span> <span class="blank"></span> <span class="blank" style="width:64px"></span>
+            <span class="kw">cramming for an exam</span> <span class="blank" style="width:38px"></span><br>
+            <span class="blank" style="width:58px"></span> <span class="kw">knocked my coffee</span>
+            <span class="blank"></span> <span class="blank" style="width:70px"></span><br>
+            <span class="kw">the owner</span> <span class="blank" style="width:52px"></span>
+            <span class="kw">free refill</span> <span class="blank" style="width:42px"></span><br>
+            <span style="font-size:10px; color:var(--on-var);">…문장 4/9 확인함</span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <span class="btn tonal" style="flex:1;">원문 전체 보기</span>
+            <span class="btn filled" style="flex:1;">녹음하며 연습</span>
+          </div>
+        </div>
+        <div class="gesture"></div>
+      </div></div>
+      <figcaption>본문은 가리고 키워드만 — 매번 다르게 말하는 재구성 훈련 (통암기 아님, 오픽노잼 철학). "녹음하며 연습"은 ③의 파이프라인 재사용.</figcaption>
+    </figure>
+
+    <!-- ⑧ 모의고사 진행 -->
+    <figure class="shot">
+      <div class="shot-label"><span class="shot-num">08</span><span class="shot-title">모의고사 진행</span><span class="shot-route">mockTestSession</span></div>
+      <div class="phone"><div class="screen">
+        <div class="statusbar"><span>9:41</span><span class="sb-icons"><i class="sb-bar" style="height:5px"></i><i class="sb-bar" style="height:7px"></i><i class="sb-bar" style="height:9px"></i><i class="sb-batt"></i></span></div>
+        <div class="appbar" style="font-size:13px;">모의고사 <span class="sub" style="margin-left:auto; font-variant-numeric:tabular-nums;">Q 4 / 12</span></div>
+        <div class="content">
+          <div class="progress-line"><i style="width:33%"></i></div>
+          <div class="card hi" style="text-align:center; padding:16px 14px;">
+            <div style="font-size:10px; font-weight:700; letter-spacing:0.08em; opacity:0.7; margin-bottom:6px;">AVA</div>
+            <div style="font-size:12.5px; font-weight:600; line-height:1.55;">
+              You indicated that you go to cafés. Tell me about a memorable incident that happened at a café you visit often.
+            </div>
+          </div>
+          <div class="rec-tag"><span class="rec-dot"></span>답변 중</div>
+          <div class="timer" style="font-size:22px;">01:24 <span style="font-size:11px; color:var(--on-var); font-weight:600;">/ 2:00</span></div>
+          <div class="wave">
+            <i style="height:10px"></i><i style="height:18px"></i><i style="height:25px"></i><i style="height:14px"></i>
+            <i style="height:22px"></i><i style="height:8px"></i><i style="height:16px"></i><i style="height:27px"></i>
+            <i style="height:12px"></i><i style="height:19px"></i><i style="height:9px"></i><i style="height:15px"></i>
+          </div>
+          <div style="margin-top:auto; display:flex; gap:8px;">
+            <span class="btn outlined" style="flex:1;">시험 중단</span>
+            <span class="btn filled" style="flex:1.4;">답변 끝 · 다음</span>
+          </div>
+        </div>
+        <div class="gesture"></div>
+      </div></div>
+      <figcaption>서베이 주제 + Q1 고정 + 콤보 + 돌발 비율로 자동 구성. 채점은 종료 후 문항별 순차 호출 → 종합 리포트.</figcaption>
+    </figure>
+
+    <!-- ⑨ 지식 노트 -->
+    <figure class="shot">
+      <div class="shot-label"><span class="shot-num">09</span><span class="shot-title">지식 노트</span><span class="shot-route">knowledge</span></div>
+      <div class="phone"><div class="screen">
+        <div class="statusbar"><span>9:41</span><span class="sb-icons"><i class="sb-bar" style="height:5px"></i><i class="sb-bar" style="height:7px"></i><i class="sb-bar" style="height:9px"></i><i class="sb-batt"></i></span></div>
+        <div class="appbar">노트</div>
+        <div class="content">
+          <div class="searchbar"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>팁, 템플릿, 표현 검색</div>
+          <div class="chip-row">
+            <span class="chip sel">전체</span><span class="chip">전략</span><span class="chip">묘사</span>
+            <span class="chip">롤플레이</span><span class="chip">돌발</span>
+          </div>
+          <div class="card" style="padding:4px 14px;">
+            <div class="list-row"><div class="row-main"><div class="row-t">묘사 답변 만능 템플릿</div><div class="row-s">도입–위치–분위기–내 느낌 4단 구성</div></div><span class="tag">전략</span></div>
+            <div class="list-row"><div class="row-main"><div class="row-t">롤플레이 전화 표현 12개</div><div class="row-s">Hi, I'm calling to ask about…</div></div><span class="tag">롤플레이</span></div>
+            <div class="list-row"><div class="row-main"><div class="row-t">시제 실수 체크리스트</div><div class="row-s">경험 문제 = 과거시제 고정 + used to</div></div><span class="tag">문법</span></div>
+            <div class="list-row"><div class="row-main"><div class="row-t">돌발주제 대처 전략</div><div class="row-s">모르는 주제 → 경험으로 우회하기</div></div><span class="tag">돌발</span></div>
+          </div>
+          <div style="font-size:10px; color:var(--on-var); text-align:center;">시드 노트 5 · 내 노트 3 — 출처: OO 참고서</div>
+          <div style="margin-top:auto; display:flex; justify-content:flex-end;">
+            <span class="btn filled" style="border-radius:16px; padding:12px 18px;">＋ 새 노트</span>
+          </div>
+        </div>
+        <div class="navbar">
+          <div class="nav-item"><span class="pill"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg></span>홈</div>
+          <div class="nav-item"><span class="pill"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>연습</div>
+          <div class="nav-item"><span class="pill"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5"/></svg></span>대본</div>
+          <div class="nav-item active"><span class="pill"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 0-2 2zM19 16H6a2 2 0 0 0-2 2"/></svg></span>노트</div>
+          <div class="nav-item"><span class="pill"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></span>더보기</div>
+        </div>
+        <div class="gesture"></div>
+      </div></div>
+      <figcaption>참고서에서 뽑은 팁·템플릿을 마크다운 노트로 축적. 시드 노트와 내 노트가 태그·출처로 함께 검색됨.</figcaption>
+    </figure>
+
+    <!-- ⑩ 영화 대본 탭 -->
+    <figure class="shot">
+      <div class="shot-label"><span class="shot-num">10</span><span class="shot-title">대본 탭 — 영화 대본</span><span class="shot-route">scripts › 영화</span></div>
+      <div class="phone"><div class="screen">
+        <div class="statusbar"><span>9:41</span><span class="sb-icons"><i class="sb-bar" style="height:5px"></i><i class="sb-bar" style="height:7px"></i><i class="sb-bar" style="height:9px"></i><i class="sb-batt"></i></span></div>
+        <div class="appbar">대본</div>
+        <div class="content">
+          <div class="seg"><div>내 스크립트</div><div class="on">영화 대본</div></div>
+          <div class="card">
+            <div style="display:flex; align-items:baseline; gap:6px;">
+              <div class="card-title" style="font-size:14px;">겨울왕국</div>
+              <span style="font-size:10px; color:var(--on-var);">Frozen</span>
+            </div>
+            <div style="font-size:10.5px; color:var(--on-var); margin-bottom:7px;">장면 12 · 라인 248 · 연습 34%</div>
+            <div class="progress-line" style="margin-bottom:8px;"><i style="width:34%"></i></div>
+            <div class="chip-row" style="margin-bottom:9px;">
+              <span class="spk">ELSA</span><span class="spk">ANNA</span><span class="spk">OLAF</span><span class="spk">KRISTOFF</span>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <span class="btn tonal" style="flex:1; padding:6px 0; font-size:11px;">역할 연습</span>
+              <span class="btn outlined" style="flex:1; padding:6px 0; font-size:11px;">쉐도잉</span>
+              <span class="btn outlined" style="flex:1; padding:6px 0; font-size:11px;">듣기</span>
+            </div>
+          </div>
+          <div class="card" style="border:1px dashed var(--outline); background:transparent;">
+            <div class="card-title" style="font-size:12px;">＋ 새 영화 추가하기</div>
+            <div style="font-size:10.5px; color:var(--on-var); line-height:1.6;">
+              대본 사진을 <b>content/movie-scripts/영화이름/</b> 폴더에 넣고
+              Claude에게 "추가해줘"라고 하면, 다음 업데이트에 여기 나타나요.
+            </div>
+          </div>
+        </div>
+        <div class="navbar">
+          <div class="nav-item"><span class="pill"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg></span>홈</div>
+          <div class="nav-item"><span class="pill"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>연습</div>
+          <div class="nav-item active"><span class="pill"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5"/></svg></span>대본</div>
+          <div class="nav-item"><span class="pill"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 0-2 2zM19 16H6a2 2 0 0 0-2 2"/></svg></span>노트</div>
+          <div class="nav-item"><span class="pill"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></span>더보기</div>
+        </div>
+        <div class="gesture"></div>
+      </div></div>
+      <figcaption>대본 탭 세그먼트로 내 스크립트/영화 전환. 사진 → Claude Code 인제스트 워크플로를 앱 안에서도 안내.</figcaption>
+    </figure>
+
+    <!-- ⑪ 역할 연습 -->
+    <figure class="shot">
+      <div class="shot-label"><span class="shot-num">11</span><span class="shot-title">역할 연습 — 내 배역 ELSA</span><span class="shot-route">movieRolePlay</span></div>
+      <div class="phone"><div class="screen">
+        <div class="statusbar"><span>9:41</span><span class="sb-icons"><i class="sb-bar" style="height:5px"></i><i class="sb-bar" style="height:7px"></i><i class="sb-bar" style="height:9px"></i><i class="sb-batt"></i></span></div>
+        <div class="appbar" style="font-size:13px;">겨울왕국 · S01 <span class="sub" style="margin-left:auto;">내 배역: <b>ELSA</b></span></div>
+        <div class="content" style="gap:8px;">
+          <div class="line-card" style="opacity:0.55;">
+            <span class="spk">ANNA</span>
+            <div style="font-size:11px; margin-top:4px;">Elsa? Do you want to build a snowman?</div>
+          </div>
+          <div class="line-card" style="opacity:0.8;">
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span class="spk">ELSA</span>
+              <span class="badge ok" style="margin-left:auto;">일치 87%</span>
+            </div>
+            <div style="font-size:11px; margin-top:4px;">Go away, <span class="w-ok">Anna</span>.</div>
+          </div>
+          <div class="line-card">
+            <span class="spk">ANNA</span>
+            <div style="font-size:11px; margin-top:4px;">Okay, bye...</div>
+            <div class="tts-tag" style="margin-top:4px;"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 8a5 5 0 0 1 0 8"/></svg>TTS 재생 중</div>
+          </div>
+          <div class="line-card mine">
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span class="spk" style="background:rgba(255,255,255,0.55);">ELSA</span>
+              <span style="font-size:9.5px; font-weight:800; margin-left:auto;">내 차례</span>
+            </div>
+            <div style="font-size:11px; margin-top:5px; line-height:1.9;">
+              힌트: <span class="kw" style="background:rgba(255,255,255,0.5);">The sky's awake</span>
+              <span class="blank" style="background:rgba(255,255,255,0.45);"></span>
+              <span class="kw" style="background:rgba(255,255,255,0.5);">so I'm awake</span>
+              <span class="blank" style="width:34px; background:rgba(255,255,255,0.45);"></span>
+            </div>
+          </div>
+          <div class="rec-tag"><span class="rec-dot"></span>듣고 있어요 — 대사를 말해보세요</div>
+          <div style="margin-top:auto; display:flex; gap:8px;">
+            <span class="btn outlined" style="flex:1;">원문 보기</span>
+            <span class="btn filled" style="flex:1;">건너뛰기</span>
+          </div>
+        </div>
+        <div class="gesture"></div>
+      </div></div>
+      <figcaption>상대 라인은 TTS+텍스트, 내 차례엔 자동 멈춤 → 말하면 로컬 단어 일치율로 즉시 판정(무료·오프라인). 힌트 수준은 설정.</figcaption>
+    </figure>
+
+    <!-- ⑫ 쉐도잉 -->
+    <figure class="shot">
+      <div class="shot-label"><span class="shot-num">12</span><span class="shot-title">쉐도잉 — 라인 반복</span><span class="shot-route">movieShadowing</span></div>
+      <div class="phone"><div class="screen">
+        <div class="statusbar"><span>9:41</span><span class="sb-icons"><i class="sb-bar" style="height:5px"></i><i class="sb-bar" style="height:7px"></i><i class="sb-bar" style="height:9px"></i><i class="sb-batt"></i></span></div>
+        <div class="appbar" style="font-size:13px;">쉐도잉 <span class="sub" style="margin-left:auto; font-variant-numeric:tabular-nums;">라인 41 / 248</span></div>
+        <div class="content">
+          <div class="card hi" style="text-align:center; padding:16px 14px;">
+            <span class="spk" style="background:rgba(255,255,255,0.55);">OLAF</span>
+            <div style="font-size:14px; font-weight:700; line-height:1.5; margin-top:8px;">
+              Some people are worth melting for.
+            </div>
+            <div style="font-size:10px; opacity:0.75; margin-top:5px;">어떤 사람들은 녹아도 아깝지 않아.</div>
+          </div>
+          <div style="display:flex; justify-content:center; align-items:center; gap:10px;">
+            <span class="chip">0.8x</span>
+            <span class="mic-btn" style="width:52px; height:52px; background:var(--pri); box-shadow:none;">
+              <svg viewBox="0 0 24 24" style="fill:#fff; width:22px; height:22px;"><path d="M8 5v14l11-7z"/></svg>
+            </span>
+            <span class="chip sel">1.0x</span>
+          </div>
+          <div style="text-align:center; font-size:10px; color:var(--on-var);">반복 2/3 · 듣고 바로 따라 말하세요</div>
+          <div class="doc" style="flex:0 0 auto;">
+            <span style="color:var(--on-var); font-size:9.5px; font-weight:700; letter-spacing:0.08em;">내 발화</span>
+            <span class="badge ok" style="float:right;">92%</span><br>
+            <span class="w-ok">Some people are worth</span> <span class="w-miss">melting</span> <span class="w-ok">for</span>
+            <div style="font-size:9.5px; color:var(--on-var); margin-top:3px;">"melting"이 "멜팅"으로 인식됐어요 — 한 번 더!</div>
+          </div>
+          <div style="margin-top:auto; display:flex; gap:8px;">
+            <span class="btn tonal" style="flex:1;">한 번 더</span>
+            <span class="btn filled" style="flex:1;">다음 라인</span>
+          </div>
+        </div>
+        <div class="gesture"></div>
+      </div></div>
+      <figcaption>TTS 듣기 → 따라 말하기 → 단어별 diff(초록=일치, 빨강=놓침). 속도 조절과 N회 반복으로 입에 붙이기.</figcaption>
+    </figure>
+
+    <!-- ⑬ MP 스피드 드릴 -->
+    <figure class="shot">
+      <div class="shot-label"><span class="shot-num">13</span><span class="shot-title">MP 스피드 드릴</span><span class="shot-route">mpDrill</span></div>
+      <div class="phone"><div class="screen">
+        <div class="statusbar"><span>9:41</span><span class="sb-icons"><i class="sb-bar" style="height:5px"></i><i class="sb-bar" style="height:7px"></i><i class="sb-bar" style="height:9px"></i><i class="sb-batt"></i></span></div>
+        <div class="appbar" style="font-size:13px;">MP 스피드 드릴 <span class="sub" style="margin-left:auto; font-variant-numeric:tabular-nums;">4 / 10</span></div>
+        <div class="content">
+          <div class="progress-line"><i style="width:40%"></i></div>
+          <div class="card hi" style="text-align:center; padding:14px;">
+            <div style="font-size:12px; font-weight:600; line-height:1.5;">
+              You indicated that you like going to cafés. Tell me about your favorite café.
+            </div>
+          </div>
+          <div class="card" style="text-align:center; padding:8px; font-size:10.5px; color:var(--on-var);">
+            <b style="color:var(--on);">MP 한 문장만!</b> — What + Feeling + Why. 길게 말하면 다음으로 넘어가세요.
+          </div>
+          <div class="rec-tag"><span class="rec-dot"></span>말하는 중</div>
+          <div class="doc" style="flex:0 0 auto; text-align:center;">
+            "My favorite café is all about, you know, that cozy vibe."
+          </div>
+          <div style="text-align:center; font-size:10px; color:var(--on-var);">
+            지난 3개 MP: 행동 MP ✓ · 감정 포함 ✓ · 오프닝 반복 ⚠ ("Well..."만 3번)
+          </div>
+          <div style="margin-top:auto; display:flex; gap:8px;">
+            <span class="btn outlined" style="flex:1;">패스</span>
+            <span class="btn filled" style="flex:1.4;">다음 질문</span>
+          </div>
+        </div>
+        <div class="gesture"></div>
+      </div></div>
+      <figcaption>오픽노잼 공식 훈련법: 질문 10연속, MP 한 문장만 말하고 즉시 다음. 오프닝이 반복되면 "스크립트 냄새" 경고. AI 없이 완결(P2).</figcaption>
+    </figure>
+
+  </div>
+
+  <footer class="page">
+    <b style="color:var(--pg-text);">피드백 방법</b> — 화면 번호로 말씀해 주세요 (예: "04에서 개선 답변을 접지 말고 바로 펼쳐줘",
+    "02의 콤보 카드는 홈으로 옮기자"). 반영해서 이 페이지와 Architecture.md를 함께 갱신합니다.
+    통계·설정 화면은 구조가 단순해 목업을 생략했고, 필요하면 추가합니다.
+  </footer>
+</div>
+</body>
+</html>
